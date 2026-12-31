@@ -8,6 +8,8 @@
 
 namespace skyfire::domain {
 
+struct IWorld;  // forward declaration (matches IWorld.h)
+
 /// Bot FSM controller. One instance per bot actor. < 0.1 ms/tick per bot.
 struct IBotController {
     virtual ~IBotController() = default;

@@ -6,22 +6,16 @@
 #include <vector>
 #include <array>
 #include <memory>
+#include <functional>
 #include "Domain/Types.h"
 #include "Domain/IWorld.h"
 #include "Domain/ISkillSystem.h"
 #include "Domain/IWeaponSystem.h"
 #include "Domain/IBotController.h"
-#include "Domain/IAudioMixer.h"  // forward-defined below
+#include "AudioMixerCore.h"
 #include "Infrastructure/TerrainAndHash.h"
 
 namespace skyfire::domain {
-
-// Forward (audio mixer domain interface)
-struct IAudioMixerCore {
-    virtual ~IAudioMixerCore() = default;
-    virtual void playEvent(std::uint32_t eventId, Vec3 pos, float volume) = 0;
-    virtual void Tick(float dt) = 0;
-};
 
 /// The world simulation. Pre-allocated: 50 actors, loot, projectiles, barriers.
 /// Fixed tick: dt is always 1/60f. Tick() never pauses.
@@ -60,8 +54,35 @@ public:
     MatchMode mode() const { return m_mode; }
     void setMatchMode(MatchMode m) { m_mode = m; }
 
-    const Terrain& terrain() const { return m_terrain; }
-    const SpatialHashGrid& spatialHash() const { return m_spatialHash; }
+    const skyfire::infrastructure::Terrain& terrain() const { return m_terrain; }
+    const skyfire::infrastructure::SpatialHashGrid& spatialHash() const {
+        return m_spatialHash;
+    }
+
+    /// Apply damage to an actor (host-authoritative). Returns damage actually
+    /// dealt after armor/helmet reduction. Handles DBNO/death transition.
+    float applyDamage(ActorId target, ActorId attacker, float rawDamage,
+                      bool headshot, const Vec3& hitPoint);
+
+    /// Process a batch of weapon hit results host-authoritatively.
+    /// Returns total damage dealt this call.
+    float processHits(const std::vector<HitResult>& hits, ActorId attacker);
+
+    /// Heal actor HP (clamped to 100).
+    void healActor(ActorId id, float amount);
+
+    /// Shield restore (clamped to 100).
+    void restoreShield(ActorId id, float amount);
+
+    /// Iterate all active actors for weapon hit-test / vision queries.
+    using ActorVisitor = std::function<bool(ActorId id, const Vec3& pos,
+                                            const ActorStats& stats)>;
+    void visitActors(ActorVisitor visitor) const;
+
+    /// Get actor by id (nullable).
+    struct Actor;  // forward
+    Actor* getActor(ActorId id);
+    const Actor* getActor(ActorId id) const;
 
 private:
     void updateStorm(float dt);
@@ -70,8 +91,8 @@ private:
     ActorId allocateActorId();
 
     std::uint32_t m_mapSeed;
-    Terrain m_terrain;
-    SpatialHashGrid m_spatialHash;
+    skyfire::infrastructure::Terrain m_terrain;
+    skyfire::infrastructure::SpatialHashGrid m_spatialHash;
     MatchMode m_mode = MatchMode::Solo;
 
     float m_time = 0.f;
@@ -108,9 +129,6 @@ private:
     std::shared_ptr<ISkillSystem> m_skillSys;
     std::shared_ptr<IWeaponSystem> m_weaponSys;
     std::shared_ptr<IAudioMixerCore> m_audio;
-
-    // DDA history ring for lag comp (managed by WeaponSystem)
-    // stored here for simplicity
 };
 
 } // namespace skyfire::domain

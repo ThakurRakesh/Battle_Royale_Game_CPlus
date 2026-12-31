@@ -48,7 +48,7 @@ SpawnUseCase::FillPlan SpawnUseCase::computeFillPlan(
     return plan;
 }
 
-void SpawnUseCase::apply(IWorld& world, const FillPlan& plan) {
+void SpawnUseCase::apply(skyfire::domain::IWorld& world, const FillPlan& plan) {
     // Humans already exist; spawn bots at plane positions staggered.
     // Actual spawn positions are set by the world / drop plane logic.
     for (std::uint32_t i = 0; i < plan.botCount; ++i) {

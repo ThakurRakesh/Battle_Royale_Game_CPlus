@@ -19,9 +19,10 @@ public:
     };
 
     /// Attempt load; on failure create fresh and keep .bak.
-    static LoadResult loadOrFresh(ISaveSystem& saveSys);
+    static LoadResult loadOrFresh(skyfire::domain::ISaveSystem& saveSys);
 
-    static bool save(ISaveSystem& saveSys, const std::vector<std::uint8_t>& payload);
+    static bool save(skyfire::domain::ISaveSystem& saveSys,
+                     const std::vector<std::uint8_t>& payload);
 };
 
 } // namespace skyfire::application

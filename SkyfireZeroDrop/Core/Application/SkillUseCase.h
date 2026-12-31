@@ -19,7 +19,7 @@ public:
     };
 
     /// Attempt active skill cast. Pure domain validation.
-    static Outcome attemptCast(ISkillSystem& skillSys,
+    static Outcome attemptCast(skyfire::domain::ISkillSystem& skillSys,
                                skyfire::domain::ActorId actorId,
                                skyfire::domain::ActiveSkill skill,
                                skyfire::domain::Vec3 worldPos);

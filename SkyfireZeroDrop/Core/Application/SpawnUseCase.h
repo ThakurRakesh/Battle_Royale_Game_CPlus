@@ -26,7 +26,7 @@ public:
                                     std::uint32_t humanCount);
 
     /// Apply fill plan to world: spawn humans (player + bots).
-    static void apply(IWorld& world, const FillPlan& plan);
+    static void apply(skyfire::domain::IWorld& world, const FillPlan& plan);
 };
 
 } // namespace skyfire::application

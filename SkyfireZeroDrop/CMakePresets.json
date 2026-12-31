@@ -1,0 +1,48 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 21,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "vs-x64-release",
+      "displayName": "Visual Studio x64 Release",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "configurationType": "Release",
+      "cacheVariables": {
+        "CMAKE_CXX_STANDARD": "20",
+        "SKYFIRE_BUILD_PRESENTATION": "ON",
+        "SKYFIRE_BUILD_TESTS": "ON"
+      }
+    },
+    {
+      "name": "vs-x64-debug",
+      "displayName": "Visual Studio x64 Debug",
+      "generator": "Visual Studio 17 2022",
+      "architecture": "x64",
+      "configurationType": "Debug",
+      "cacheVariables": {
+        "CMAKE_CXX_STANDARD": "20",
+        "SKYFIRE_BUILD_PRESENTATION": "ON",
+        "SKYFIRE_BUILD_TESTS": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-release",
+      "displayName": "Build Release",
+      "configurePreset": "vs-x64-release",
+      "configuration": "Release"
+    },
+    {
+      "name": "build-debug",
+      "displayName": "Build Debug",
+      "configurePreset": "vs-x64-debug",
+      "configuration": "Debug"
+    }
+  ]
+}

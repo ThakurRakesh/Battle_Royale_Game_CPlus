@@ -34,6 +34,16 @@ FetchContent_MakeAvailable(raylib)
 add_subdirectory(Core)
 if(SKYFIRE_BUILD_PRESENTATION)
     add_subdirectory(Presentation)
+    # Desktop executable entry point
+    add_executable(skyfire main.cpp)
+    target_include_directories(skyfire PRIVATE
+        ${PROJECT_SOURCE_DIR}
+        ${PROJECT_SOURCE_DIR}/Core
+    )
+    target_link_libraries(skyfire PRIVATE skyfire_presentation)
+    if(MSVC)
+        target_link_options(skyfire PRIVATE /SUBSYSTEM:WINDOWS)
+    endif()
 endif()
 if(SKYFIRE_BUILD_TESTS)
     add_subdirectory(Tests)

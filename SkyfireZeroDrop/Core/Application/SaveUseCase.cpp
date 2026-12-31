@@ -2,7 +2,8 @@
 
 namespace skyfire::application {
 
-SaveUseCase::LoadResult SaveUseCase::loadOrFresh(ISaveSystem& saveSys) {
+SaveUseCase::LoadResult SaveUseCase::loadOrFresh(
+    skyfire::domain::ISaveSystem& saveSys) {
     LoadResult result;
     auto opt = saveSys.load();
     if (opt.has_value()) {
@@ -18,7 +19,7 @@ SaveUseCase::LoadResult SaveUseCase::loadOrFresh(ISaveSystem& saveSys) {
     return result;
 }
 
-bool SaveUseCase::save(ISaveSystem& saveSys,
+bool SaveUseCase::save(skyfire::domain::ISaveSystem& saveSys,
                        const std::vector<std::uint8_t>& payload) {
     return saveSys.save(payload);
 }

@@ -3,7 +3,7 @@
 namespace skyfire::application {
 
 SkillUseCase::Outcome SkillUseCase::attemptCast(
-    ISkillSystem& skillSys, skyfire::domain::ActorId actorId,
+    skyfire::domain::ISkillSystem& skillSys, skyfire::domain::ActorId actorId,
     skyfire::domain::ActiveSkill skill, skyfire::domain::Vec3 /*worldPos*/) {
 
     SkillUseCase::Outcome out;
@@ -21,7 +21,7 @@ SkillUseCase::Outcome SkillUseCase::attemptCast(
         return out;
     }
 
-    if (!skillSys.castActiveSkill(actorId, skill, worldPos)) {
+    if (!skillSys.castActiveSkill(actorId, skill, skyfire::domain::Vec3{})) {
         out.success = false;
         out.key = "skill.cast_failed";
         return out;

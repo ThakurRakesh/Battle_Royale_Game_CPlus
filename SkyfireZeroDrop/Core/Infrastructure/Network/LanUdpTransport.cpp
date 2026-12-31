@@ -57,7 +57,7 @@ bool LanUdpTransport::bind(std::uint16_t port) {
     addr.sin_family = AF_INET;
     addr.sin_addr.s_addr = INADDR_ANY;
     addr.sin_port = htons(port);
-    if (bind(m_impl->sock, (sockaddr*)&addr, sizeof(addr)) != 0) {
+    if (::bind(m_impl->sock, (sockaddr*)&addr, sizeof(addr)) != 0) {
         closesocket(m_impl->sock);
         m_impl->sock = INVALID_SOCKET;
         return false;

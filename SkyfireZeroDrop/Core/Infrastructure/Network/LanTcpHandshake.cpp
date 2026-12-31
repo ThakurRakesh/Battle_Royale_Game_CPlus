@@ -126,9 +126,10 @@ void LanTcpHandshake::pump() {
         // Derive session key via HKDF.
         std::vector<std::uint8_t> sessionKey(32, 0x00);
         if (m_pqc) {
+            std::string infoStr = "skyfire-session";
             sessionKey = m_pqc->hkdfDerive(std::vector<std::uint8_t>(32, 0x01),
                                            std::vector<std::uint8_t>{},
-                                           std::vector<std::uint8_t>{"skyfire-session"},
+                                           std::vector<std::uint8_t>(infoStr.begin(), infoStr.end()),
                                            32);
         }
         m_state = State::Done;

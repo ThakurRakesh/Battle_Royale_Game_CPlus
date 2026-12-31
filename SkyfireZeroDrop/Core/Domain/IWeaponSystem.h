@@ -4,6 +4,7 @@
 
 #include <cstdint>
 #include <vector>
+#include <functional>
 #include "Types.h"
 
 namespace skyfire::domain {
@@ -14,23 +15,23 @@ namespace skyfire::domain {
 struct IWeaponSystem {
     virtual ~IWeaponSystem() = default;
 
+    /// Actor hit-test callback: given an aim ray, returns whether an actor is
+    /// hit and at which world point. Used for lag-compensated rewind.
+    using ActorHitTest = std::function<bool(Vec3 origin, Vec3 dir, float maxRange,
+                                            ActorId& outHitActor, Vec3& outHitPoint)>;
+
     /// Fire weapon for actor at aim direction. Returns hit results.
-    /// Host-authoritative: validates timing, ammo, range.
+    /// Host-authoritative: validates timing, ammo, range. shotSequence is the
+    /// client's packet sequence; host validates against its own clock.
     virtual std::vector<HitResult> fireWeapon(ActorId actorId,
                                               Vec3 origin,
                                               Vec3 aimDir,
-                                              PacketSeq shotSequence) = 0;
+                                              PacketSeq shotSequence,
+                                              ActorHitTest hitTest = nullptr) = 0;
 
-    /// Reload weapon for actor.
     virtual bool reloadWeapon(ActorId actorId) = 0;
-
-    /// Ammo remaining for actor's current weapon.
     virtual int32_t ammoCurrent(ActorId actorId) const = 0;
-
-    /// Ammo reserve for actor's current weapon.
     virtual int32_t ammoReserve(ActorId actorId) const = 0;
-
-    /// Tick weapon state (recoil decay, history ring pruning).
     virtual void Tick(float dt) = 0;
 
     /// Record a transform sample into the history ring (called each tick per actor).
