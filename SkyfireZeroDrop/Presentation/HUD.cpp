@@ -1,15 +1,9 @@
 #include "HUD.h"
 #include <raylib.h>
+#include <algorithm>
 #include <cmath>
 
 namespace skyfire::presentation {
-
-namespace {
-unsigned int RGBA(int r, int g, int b, int a = 255) {
-    return (unsigned int)Color{(unsigned char)r, (unsigned char)g,
-                               (unsigned char)b, (unsigned char)a};
-}
-} // namespace
 
 HUD::HUD() = default;
 HUD::~HUD() = default;
@@ -51,15 +45,15 @@ void HUD::drawBar(float x, float y, float w, float h, float pct,
     DrawRectangle((int)x, (int)y, (int)w, (int)h,
                   Color{0x22, 0x22, 0x22, 0xAA});
     DrawRectangle((int)x, (int)y, (int)(w * pct), (int)h,
-                  Color{(unsigned char)(color >> 16) & 0xFF,
-                        (unsigned char)(color >> 8) & 0xFF,
-                        (unsigned char)color & 0xFF, 0xEE});
+                  Color{static_cast<unsigned char>((color >> 16) & 0xFF),
+                        static_cast<unsigned char>((color >> 8) & 0xFF),
+                        static_cast<unsigned char>(color & 0xFF), 0xEE});
     DrawRectangleLines((int)x, (int)y, (int)w, (int)h, WHITE);
 }
 
 void HUD::drawCompass(int cx, int cy, int radius) {
     // Simple compass ring with N/E/S/W labels.
-    DrawCircleLines(cx, cy, radius, Color{0x88, 0x88, 0x88, 0x80});
+    DrawCircleLines(cx, cy, (float)radius, Color{0x88, 0x88, 0x88, 0x80});
     DrawLine(cx - radius, cy, cx + radius, cy,
              Color{0x88, 0x88, 0x88, 0x80});
     DrawLine(cx, cy - radius, cx, cy + radius,
@@ -71,7 +65,7 @@ void HUD::drawCompass(int cx, int cy, int radius) {
 void HUD::drawAwarenessRing(int cx, int cy, float radius, bool threat,
                             float dirDeg) {
     // Outer awareness ring (always).
-    DrawCircleLines(cx, cy, (int)radius,
+    DrawCircleLines(cx, cy, radius,
                     Color{0x44, 0x88, 0xFF, 0x90});
     if (threat) {
         // Threat indicator dot on ring at given direction.
@@ -96,11 +90,11 @@ void HUD::draw(float /*dt*/, int screenW, int screenH) {
     float shPct = m_shield / 100.f;
 
     DrawText("HP", sx, sy, 18, WHITE);
-    drawBar(sx + 28, sy, barW, barH, hpPct, 0xFF4444);
-    sy += barH + 6;
+    drawBar((float)(sx + 28), (float)sy, barW, barH, hpPct, 0xFF4444);
+    sy += (int)barH + 6;
     DrawText("SHIELD", sx, sy, 16, Color{0xAA, 0xAA, 0xFF, 0xFF});
-    drawBar(sx + 28, sy, barW, barH, shPct, 0x4444FF);
-    sy += barH + 14;
+    drawBar((float)(sx + 28), (float)sy, barW, barH, shPct, 0x4444FF);
+    sy += (int)barH + 14;
 
     // ---- Ammo (bottom-left inside safe area) ----
     int ammoY = sh + sy - 70;
@@ -112,7 +106,6 @@ void HUD::draw(float /*dt*/, int screenW, int screenH) {
              sx, ammoY + 28, 16, GRAY);
 
     // ---- Active skill + cooldown (bottom-center) ----
-    int skX = screenW / 2 - 120;
     int skY = sh + sy - 90;
     DrawCircle(screenW / 2, skY, 44,
                m_skillCooldown <= 0.f ? Color{0x00, 0xFF, 0x88, 0x90}

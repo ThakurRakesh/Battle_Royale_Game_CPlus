@@ -40,7 +40,16 @@ LanTcpHandshake::LanTcpHandshake(PqcProviderPtr pqc)
 #endif
 }
 
-LanTcpHandshake::~LanTcpHandshake() { close(); delete m_impl; }
+LanTcpHandshake::~LanTcpHandshake() {
+    close();
+#if defined(_WIN32)
+    if (m_impl && m_impl->initialized) {
+        WSACleanup();
+        m_impl->initialized = false;
+    }
+#endif
+    delete m_impl;
+}
 
 bool LanTcpHandshake::connectClient(std::uint32_t targetIp, std::uint16_t port) {
     if (!m_impl || !m_impl->initialized) return false;
@@ -149,7 +158,6 @@ void LanTcpHandshake::close() {
 #if defined(_WIN32)
     if (m_impl->sock != INVALID_SOCKET) { closesocket(m_impl->sock); m_impl->sock = INVALID_SOCKET; }
     if (m_impl->listenSock != INVALID_SOCKET) { closesocket(m_impl->listenSock); m_impl->listenSock = INVALID_SOCKET; }
-    WSACleanup();
 #else
     if (m_impl->sock >= 0) { close(m_impl->sock); m_impl->sock = -1; }
     if (m_impl->listenSock >= 0) { close(m_impl->listenSock); m_impl->listenSock = -1; }

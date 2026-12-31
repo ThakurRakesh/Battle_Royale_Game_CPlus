@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-subbuild/CMakeFiles/raylib-populate"
+		},
+		{
+			"file" : "D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-subbuild/CMakeFiles/0761f39c8d4278b55c44c524661e7969/raylib-populate.rule"
+		},
+		{
+			"file" : "D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-subbuild/CMakeFiles/3b0103e08d2eca5a45c5e9c8c13a4bfc/raylib-populate-complete.rule"
+		},
+		{
+			"file" : "D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-subbuild/CMakeFiles/e4c295999e782f69d22e2a2655161cea/raylib-populate-build.rule"
+		},
+		{
+			"file" : "D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-subbuild/CMakeFiles/e4c295999e782f69d22e2a2655161cea/raylib-populate-configure.rule"
+		},
+		{
+			"file" : "D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-subbuild/CMakeFiles/e4c295999e782f69d22e2a2655161cea/raylib-populate-download.rule"
+		},
+		{
+			"file" : "D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-subbuild/CMakeFiles/e4c295999e782f69d22e2a2655161cea/raylib-populate-install.rule"
+		},
+		{
+			"file" : "D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-subbuild/CMakeFiles/e4c295999e782f69d22e2a2655161cea/raylib-populate-mkdir.rule"
+		},
+		{
+			"file" : "D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-subbuild/CMakeFiles/e4c295999e782f69d22e2a2655161cea/raylib-populate-patch.rule"
+		},
+		{
+			"file" : "D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-subbuild/CMakeFiles/e4c295999e782f69d22e2a2655161cea/raylib-populate-test.rule"
+		},
+		{
+			"file" : "D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-subbuild/CMakeFiles/e4c295999e782f69d22e2a2655161cea/raylib-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"raylib-populate"
+		],
+		"name" : "raylib-populate"
+	}
+}

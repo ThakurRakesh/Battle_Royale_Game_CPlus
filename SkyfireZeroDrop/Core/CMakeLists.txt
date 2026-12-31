@@ -11,15 +11,22 @@ add_library(skyfire_core STATIC
     Domain/ILocalization.h
     Domain/MovementMath.h
     Domain/SkyfireWorld.h
+    Domain/SkyfireWorld.cpp
     Domain/GameSkillSystem.h
+    Domain/GameSkillSystem.cpp
     Domain/WeaponSystem.h
+    Domain/WeaponSystem.cpp
     Domain/BotController.h
+    Domain/BotController.cpp
     Domain/AudioMixerCore.h
     Domain/DDARaycast.h
 
     Application/SpawnUseCase.h
+    Application/SpawnUseCase.cpp
     Application/SkillUseCase.h
+    Application/SkillUseCase.cpp
     Application/SaveUseCase.h
+    Application/SaveUseCase.cpp
 
     Infrastructure/TerrainAndHash.h
     Infrastructure/TerrainAndHash.cpp
@@ -43,10 +50,9 @@ target_include_directories(skyfire_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 
 # Pure C++ console-compatible. No GUI subsystem.
 if(MSVC)
-    target_compile_options(skyfire_core PRIVATE /W4 /WX /O2 /GL /EHsc /std:c++20)
-    target_link_options(skyfire_core PRIVATE /LTCG)
+    target_compile_options(skyfire_core PRIVATE /W4 /WX /EHsc /std:c++20 $<$<CONFIG:Release>:/O2>)
 else()
-    target_compile_options(skyfire_core PRIVATE -Wall -Wextra -Werror -O3 -std=c++20)
+    target_compile_options(skyfire_core PRIVATE -Wall -Wextra -Werror -std=c++20 $<$<CONFIG:Release>:-O3>)
 endif()
 
 # Exception #1: BouncyCastle equivalent — here we use a header-only PQC stub

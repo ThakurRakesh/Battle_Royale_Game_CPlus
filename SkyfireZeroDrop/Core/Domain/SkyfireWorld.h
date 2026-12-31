@@ -79,8 +79,30 @@ public:
                                             const ActorStats& stats)>;
     void visitActors(ActorVisitor visitor) const;
 
+    /// Actor slot definition.
+    struct Actor {
+        ActorId id = kInvalidActorId;
+        bool active = false;
+        Vec3 position{};
+        Vec3 velocity{};
+        Vec3 lookDir{0,0,1};
+        ActorStats stats;
+        Stance stance = Stance::Stand;
+        ActorState state = ActorState::InPlane;
+        Team team = Team::None;
+        Loadout loadout;
+        float skillCooldown = 0.f;
+        uint8_t activeLevel = 1;
+        std::array<uint8_t, 2> passiveLevels{1,1};
+        // drop state
+        float altitudeAboveGround = 400.f;
+        bool inVehicle = false;
+        // vehicle
+        Vec3 vehicleVelocity{};
+        float vehicleSteer = 0.f;
+    };
+
     /// Get actor by id (nullable).
-    struct Actor;  // forward
     Actor* getActor(ActorId id);
     const Actor* getActor(ActorId id) const;
 
@@ -103,27 +125,6 @@ private:
     StormState m_storm;
 
     // Actor arrays (pre-allocated, index == actor slot)
-    struct Actor {
-        ActorId id = kInvalidActorId;
-        bool active = false;
-        Vec3 position{};
-        Vec3 velocity{};
-        Vec3 lookDir{0,0,1};
-        ActorStats stats;
-        Stance stance = Stance::Stand;
-        ActorState state = ActorState::InPlane;
-        Team team = Team::None;
-        Loadout loadout;
-        float skillCooldown = 0.f;
-        uint8_t activeLevel = 1;
-        std::array<uint8_t, 2> passiveLevels{1,1};
-        // drop state
-        float altitudeAboveGround = 400.f;
-        bool inVehicle = false;
-        // vehicle
-        Vec3 vehicleVelocity{};
-        float vehicleSteer = 0.f;
-    };
     std::vector<Actor> m_actors;
 
     std::shared_ptr<ISkillSystem> m_skillSys;

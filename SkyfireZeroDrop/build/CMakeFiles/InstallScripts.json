@@ -1,0 +1,14 @@
+{
+	"InstallScripts" : 
+	[
+		"D:/Official/C++/Games/SkyfireZeroDrop/build/cmake_install.cmake",
+		"D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-build/cmake_install.cmake",
+		"D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-build/raylib/cmake_install.cmake",
+		"D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-build/raylib/external/glfw/cmake_install.cmake",
+		"D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-build/raylib/external/glfw/src/cmake_install.cmake",
+		"D:/Official/C++/Games/SkyfireZeroDrop/build/Core/cmake_install.cmake",
+		"D:/Official/C++/Games/SkyfireZeroDrop/build/Presentation/cmake_install.cmake",
+		"D:/Official/C++/Games/SkyfireZeroDrop/build/Tests/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

@@ -56,6 +56,7 @@ public:
 
     Phase currentPhase() const { return m_state.current; }
     bool isComplete() const { return m_state.current == Phase::Complete; }
+    const State& state() const { return m_state; }
 
     // Callbacks from sub-screens
     void onPrivacyAccepted(bool accept);

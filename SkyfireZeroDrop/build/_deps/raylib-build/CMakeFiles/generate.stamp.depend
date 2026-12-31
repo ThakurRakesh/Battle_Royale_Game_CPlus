@@ -1,0 +1,16 @@
+# CMake generation dependency list for this directory.
+C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeCheckCompilerFlagCommonPatterns.cmake
+C:/Program Files/CMake/share/cmake-4.5/Modules/CMakeDependentOption.cmake
+C:/Program Files/CMake/share/cmake-4.5/Modules/CheckCCompilerFlag.cmake
+C:/Program Files/CMake/share/cmake-4.5/Modules/CheckCSourceCompiles.cmake
+C:/Program Files/CMake/share/cmake-4.5/Modules/Internal/CheckCommon.cmake
+C:/Program Files/CMake/share/cmake-4.5/Modules/Internal/CheckCompilerFlag.cmake
+C:/Program Files/CMake/share/cmake-4.5/Modules/Internal/CheckFlagCommonConfig.cmake
+C:/Program Files/CMake/share/cmake-4.5/Modules/Internal/CheckSourceCompiles.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/CMakeLists.txt
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/CMakeOptions.txt
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/AddIfFlagCompiles.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/CompilerFlags.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/EnumOption.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/ParseConfigHeader.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/Uninstall.cmake

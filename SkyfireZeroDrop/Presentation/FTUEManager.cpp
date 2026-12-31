@@ -45,7 +45,6 @@ void FTUEManager::update(float dt) {
 
 void FTUEManager::draw(int screenW, int screenH) {
     ClearBackground(Color{0x1a, 0x1a, 0x1a, 0xFF});
-    int pad = 80;
     int cx = screenW / 2;
     int cy = screenH / 2;
 
@@ -65,7 +64,7 @@ void FTUEManager::draw(int screenW, int screenH) {
             DrawText("[ENTER] I am 18 or older", cx - 130, cy + 60, 20, Color{0x00, 0xFF, 0x88, 0xFF});
             break;
 
-        case Phase::GraphicsTier:
+        case Phase::GraphicsTier: {
             DrawText("GRAPHICS TIER", cx - 100, cy - 100, 28, RAYWHITE);
             const char* tiers[] = {"Auto (detect)", "Low (45 FPS)", "Medium (60 FPS)", "High (90 FPS)", "Ultra (120+ FPS)"};
             for (int i = 0; i < 5; ++i) {
@@ -80,6 +79,7 @@ void FTUEManager::draw(int screenW, int screenH) {
             if (IsKeyPressed(KEY_UP)) m_state.graphicsTier = (m_state.graphicsTier + 4) % 5;
             if (IsKeyPressed(KEY_DOWN)) m_state.graphicsTier = (m_state.graphicsTier + 1) % 5;
             break;
+        }
 
         case Phase::Sensitivity:
             DrawText("SENSITIVITY", cx - 80, cy - 100, 28, RAYWHITE);
@@ -96,7 +96,7 @@ void FTUEManager::draw(int screenW, int screenH) {
             DrawText("TUTORIAL MATCH", cx - 110, cy - 100, 28, RAYWHITE);
             DrawText("Learn: Move, Aim, Fire, Loot, Skill, Storm", cx - 180, cy - 40, 18, LIGHTGRAY);
             DrawText("Win a 1v2 vs Easy bots (5 min limit)", cx - 160, cy, 18, LIGHTGRAY);
-            DrawText("Attempt %d/3", cx - 40, cy + 40, 18, m_state.tutorialAttempts >= 3 ? Color{0xFF, 0x88, 0x88, 0xFF} : LIGHTGRAY);
+            DrawText(TextFormat("Attempt %d/3", m_state.tutorialAttempts), cx - 40, cy + 40, 18, m_state.tutorialAttempts >= 3 ? Color{0xFF, 0x88, 0x88, 0xFF} : LIGHTGRAY);
             DrawText("[ENTER] Start Tutorial", cx - 120, cy + 80, 20, Color{0x00, 0xFF, 0x88, 0xFF});
             break;
 
@@ -170,7 +170,7 @@ void FTUEManager::onTutorialMatchComplete(bool won) {
     }
 }
 
-void FTUEManager::onMatchComplete(bool won) {
+void FTUEManager::onMatchComplete(bool /*won*/) {
     m_state.matchCount++;
     if (m_state.current == Phase::FirstMatch) advancePhase();
     else if (m_state.current == Phase::SecondMatch) advancePhase();

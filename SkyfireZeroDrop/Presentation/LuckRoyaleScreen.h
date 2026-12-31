@@ -22,6 +22,7 @@ public:
 
     bool wantsSpin() const { return m_wantsSpin; }
     void clearSpinRequest() { m_wantsSpin = false; }
+    State state() const { return m_state; }
 
 private:
     State m_state = State::Idle;

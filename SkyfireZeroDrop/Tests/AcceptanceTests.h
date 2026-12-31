@@ -52,6 +52,7 @@ private:
 
 // Macro for easy registration
 #define REGISTER_ACCEPTANCE_TEST(id, name) \
+    skyfire::tests::TestResult runTest_##id(); \
     namespace { \
         struct TestRegistrar_##id { \
             TestRegistrar_##id() { \
@@ -61,7 +62,6 @@ private:
                     }); \
             } \
         } g_registrar_##id; \
-        skyfire::tests::TestResult runTest_##id(); \
     } \
     skyfire::tests::TestResult runTest_##id()
 

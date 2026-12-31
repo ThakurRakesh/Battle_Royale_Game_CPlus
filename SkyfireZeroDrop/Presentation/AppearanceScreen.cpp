@@ -19,6 +19,7 @@ void AppearanceScreen::update(float /*dt*/) {
     if (m_cat == Category::Character) {
         if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_DOWN)) {
             int dir = IsKeyPressed(KEY_UP) ? -1 : 1;
+            (void)dir;
             // Cycle through fields with TAB (not implemented fully)
         }
     }

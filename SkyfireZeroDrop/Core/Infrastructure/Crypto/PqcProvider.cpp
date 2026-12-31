@@ -162,12 +162,13 @@ std::vector<std::uint8_t> PqcProvider::aesGcmEncrypt(
     out.insert(out.end(), ct.begin(), ct.begin() + ctLen);
     out.insert(out.end(), tag, tag + 16);
 #else
+    (void)aad;
     // Reference: XOR obfuscation only — NOT secure. Replace before shipping.
     out.resize(12 + plaintext.size() + 16);
-    std::fill(out.begin(), out.begin() + 12, 0x01);
+    std::fill(out.begin(), out.begin() + 12, std::uint8_t{0x01});
     for (size_t i = 0; i < plaintext.size(); ++i)
         out[12 + i] = std::uint8_t(plaintext[i] ^ key[i % key.size()]);
-    std::fill(out.begin() + 12 + plaintext.size(), out.end(), 0x02);
+    std::fill(out.begin() + 12 + plaintext.size(), out.end(), std::uint8_t{0x02});
 #endif
     return out;
 }
@@ -207,6 +208,7 @@ std::optional<std::vector<std::uint8_t>> PqcProvider::aesGcmDecrypt(
     }
     return out;
 #else
+    (void)aad;
     // Reference: reverse the XOR obfuscation. NOT secure.
     if (ciphertextWithNonceAndTag.size() < 12 + 16) return out;
     const std::uint8_t* ct = ciphertextWithNonceAndTag.data() + 12;
@@ -230,8 +232,8 @@ PqcProvider::kemKeypair() {
     RAND_bytes(pk.data(), pk.size());
     RAND_bytes(sk.data(), sk.size());
 #else
-    std::iota(pk.begin(), pk.end(), 0);
-    std::iota(sk.begin(), sk.end(), 1);
+    std::iota(pk.begin(), pk.end(), std::uint8_t{0});
+    std::iota(sk.begin(), sk.end(), std::uint8_t{1});
 #endif
     return {std::move(pk), std::move(sk)};
 }
@@ -244,8 +246,8 @@ PqcProvider::kemEncapsulate(const std::vector<std::uint8_t>& publicKey) {
     RAND_bytes(ct.data(), ct.size());
     RAND_bytes(ss.data(), ss.size());
 #else
-    std::fill(ct.begin(), ct.end(), 0xAB);
-    std::fill(ss.begin(), ss.end(), 0xCD);
+    std::fill(ct.begin(), ct.end(), std::uint8_t{0xAB});
+    std::fill(ss.begin(), ss.end(), std::uint8_t{0xCD});
 #endif
     return {std::move(ct), std::move(ss)};
 }

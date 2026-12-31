@@ -17,11 +17,10 @@ void SettingsScreen::update(float /*dt*/) {
     if (IsKeyPressed(KEY_SEVEN)) m_tab = Tab::Account;
 }
 
-void SettingsScreen::draw(int screenW, int screenH) {
+void SettingsScreen::draw(int /*screenW*/, int screenH) {
     ClearBackground(Color{0x1a, 0x1a, 0x1a, 0xFF});
     int pad = 40;
     int sx = pad, sy = pad;
-    int sw = screenW - pad * 2;
     int sh = screenH - pad * 2;
 
     DrawText("SETTINGS", sx, sy, 28, RAYWHITE);

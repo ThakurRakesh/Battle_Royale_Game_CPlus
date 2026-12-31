@@ -45,7 +45,7 @@ void LanNetworkBridge::update(float dt) {
     }
 
     // Receive beacons / gameplay packets.
-    m_udp->recv([this](std::uint32_t srcIp, std::uint16_t srcPort,
+    m_udp->recv([this](std::uint32_t srcIp, std::uint16_t /*srcPort*/,
                        const std::uint8_t* data, std::size_t len) {
         if (len == sizeof(skyfire::infrastructure::LanBeacon)) {
             const auto* beacon =

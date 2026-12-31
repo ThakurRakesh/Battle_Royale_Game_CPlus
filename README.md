@@ -13,6 +13,60 @@ host-authoritative LAN + PQC, offline-first.
 - **Crypto:** OpenSSL-backed hybrid (ML-KEM-768/X25519 + ML-DSA-65) with pure-C++ FIPS 203/204 reference fallback
 - **Network:** raw Winsock/BSD sockets (UDP 9999 gameplay, TCP 9998 handshake)
 
+## Commands (PowerShell)
+
+Run these from `D:\Official\C++\Games\SkyfireZeroDrop`. If `cmake` is not in your `PATH`, replace `cmake` with `& "C:\Program Files\CMake\bin\cmake.exe"`.
+
+### Configure (Visual Studio 2026, x64)
+```powershell
+cd D:\Official\C++\Games\SkyfireZeroDrop
+& "C:\Program Files\CMake\bin\cmake.exe" -S . -B build -G "Visual Studio 18 2026" -A x64
+```
+
+### Build
+```powershell
+# Build all targets (Release)
+& "C:\Program Files\CMake\bin\cmake.exe" --build build --config Release --parallel
+
+# Build all targets (Debug)
+& "C:\Program Files\CMake\bin\cmake.exe" --build build --config Debug --parallel
+
+# Build a single target
+& "C:\Program Files\CMake\bin\cmake.exe" --build build --config Release --target skyfire
+& "C:\Program Files\CMake\bin\cmake.exe" --build build --config Release --target skyfire_tests
+& "C:\Program Files\CMake\bin\cmake.exe" --build build --config Release --target skyfire_alloc_tests
+& "C:\Program Files\CMake\bin\cmake.exe" --build build --config Release --target skyfire_acceptance
+& "C:\Program Files\CMake\bin\cmake.exe" --build build --config Release --target skyfire_prelaunch_check
+```
+
+### Run the Game
+```powershell
+# Launch Release build (opens 1280x720 window)
+Start-Process -FilePath "D:\Official\C++\Games\SkyfireZeroDrop\build\Release\skyfire.exe" `
+              -WorkingDirectory "D:\Official\C++\Games\SkyfireZeroDrop"
+
+# Or run directly
+.\build\Release\skyfire.exe
+```
+
+- **FTUE onboarding:** press `ENTER` to advance (`UP`/`DOWN` for Graphics Tier, arrow keys for Sensitivity), then click **PLAY** on the Home screen.
+- **In-match controls:** `WASD` move · `LMB` fire · `Right Shift` ADS · `R` reload · `Space` jump · `Left Ctrl` crouch · `Left Shift` prone.
+
+### Run Tests & Pre-launch Check
+```powershell
+.\build\Tests\Release\skyfire_tests.exe                 # Core unit tests
+.\build\Tests\Release\skyfire_alloc_tests.exe           # 500-tick warmup / alloc test
+.\build\Tests\Release\skyfire_acceptance.exe            # 106 acceptance tests
+.\build\Presentation\Release\skyfire_prelaunch_check.exe # M5 pre-launch checklist
+```
+
+### Clean Rebuild
+```powershell
+Remove-Item -Recurse -Force build
+& "C:\Program Files\CMake\bin\cmake.exe" -S . -B build -G "Visual Studio 18 2026" -A x64
+& "C:\Program Files\CMake\bin\cmake.exe" --build build --config Release --parallel
+```
+
 ## Visual Studio 2026 setup
 
 1. Install **Visual Studio 2026** with the workload:

@@ -8,7 +8,7 @@
 #include "Domain/SkyfireWorld.h"
 #include "Domain/GameSkillSystem.h"
 #include "Domain/WeaponSystem.h"
-#include "Domain/IAudioMixerCore.h"
+#include "Domain/AudioMixerCore.h"
 #include "Infrastructure/Crypto/PqcProvider.h"
 #include "Infrastructure/Network/LanUdpTransport.h"
 #include "Infrastructure/Telemetry/Telemetry.h"

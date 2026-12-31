@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\SkyfireWorld.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\GameSkillSystem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\WeaponSystem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\BotController.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Application\SpawnUseCase.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Application\SkillUseCase.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Application\SaveUseCase.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\TerrainAndHash.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Crypto\PqcProvider.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Network\LanUdpTransport.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Network\LanTcpHandshake.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Save\SaveSystem.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Loader\AddressableLoader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Telemetry\Telemetry.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Android\AndroidPlatform.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\Types.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\IPqcProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\IWorld.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\ISkillSystem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\IWeaponSystem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\IBotController.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\ISaveSystem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\ILocalization.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\MovementMath.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\SkyfireWorld.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\GameSkillSystem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\WeaponSystem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\BotController.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\AudioMixerCore.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Domain\DDARaycast.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Application\SpawnUseCase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Application\SkillUseCase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Application\SaveUseCase.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\TerrainAndHash.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Crypto\PqcProvider.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Network\LanUdpTransport.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Network\LanTcpHandshake.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Save\SaveSystem.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Loader\AddressableLoader.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Telemetry\Telemetry.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\Infrastructure\Android\AndroidPlatform.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\Official\C++\Games\SkyfireZeroDrop\Core\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{E1C678F7-67F6-3157-8286-8C8C6F1EBBAA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{0506F40F-357D-3556-95BE-5C026DB58BC0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="D:\Official\C++\Games\SkyfireZeroDrop\build\CMakeFiles\30a7b428792bee5fce898618b6f9f467\INSTALL_force.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{A3457498-3F5F-30A8-AE3F-F354831BAED6}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

@@ -37,6 +37,8 @@ bool checkPrivacyPolicyUrl() {
 }
 
 bool checkStoreScreenshots() {
+    if (!fs::exists("Assets/StoreScreenshots") || !fs::is_directory("Assets/StoreScreenshots"))
+        return false;
     int count = 0;
     for (auto& e : fs::directory_iterator("Assets/StoreScreenshots")) {
         if (e.path().extension() == ".png" || e.path().extension() == ".jpg") count++;

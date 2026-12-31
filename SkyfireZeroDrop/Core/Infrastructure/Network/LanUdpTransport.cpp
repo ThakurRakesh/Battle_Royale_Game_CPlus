@@ -37,7 +37,16 @@ LanUdpTransport::LanUdpTransport() {
 #endif
 }
 
-LanUdpTransport::~LanUdpTransport() { close(); delete m_impl; }
+LanUdpTransport::~LanUdpTransport() {
+    close();
+#if defined(_WIN32)
+    if (m_impl && m_impl->initialized) {
+        WSACleanup();
+        m_impl->initialized = false;
+    }
+#endif
+    delete m_impl;
+}
 
 bool LanUdpTransport::bind(std::uint16_t port) {
     if (!m_impl || !m_impl->initialized) return false;
@@ -81,7 +90,6 @@ bool LanUdpTransport::bind(std::uint16_t port) {
         return false;
     }
 #endif
-    m_impl->sock != 0;
     m_localPort = port;
     m_bound = true;
 #if defined(_WIN32)
@@ -155,7 +163,6 @@ void LanUdpTransport::close() {
         closesocket(m_impl->sock);
         m_impl->sock = INVALID_SOCKET;
     }
-    WSACleanup();
 #else
     if (m_impl->sock >= 0) {
         close(m_impl->sock);

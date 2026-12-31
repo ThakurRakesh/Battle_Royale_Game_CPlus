@@ -1,6 +1,7 @@
 #include "AcceptanceTests.h"
 #include <cstdio>
 #include <cmath>
+#include <chrono>
 #include <algorithm>
 #include "Core/Domain/SkyfireWorld.h"
 #include "Core/Domain/GameSkillSystem.h"
@@ -14,12 +15,62 @@
 #include "Core/Infrastructure/Crypto/PqcProvider.h"
 #include "Core/Infrastructure/Network/LanUdpTransport.h"
 #include "Core/Infrastructure/Network/LanTcpHandshake.h"
+#include "Core/Infrastructure/Loader/AddressableLoader.h"
 #include "Core/Infrastructure/Telemetry/Telemetry.h"
 #include "Core/Infrastructure/Android/AndroidPlatform.h"
+#include "Presentation/LanNetworkBridge.h"
+#include "Presentation/FTUEManager.h"
+#include "Presentation/BotLeaguesScreen.h"
+#include "Presentation/LuckRoyaleScreen.h"
 
 using namespace skyfire::domain;
 using namespace skyfire::application;
 using namespace skyfire::infrastructure;
+using namespace skyfire::presentation;
+
+namespace skyfire::tests {
+
+bool AcceptanceTestRunner::runAll() {
+    m_results.clear();
+    m_results.reserve(m_tests.size());
+    bool allOk = true;
+    for (const auto& t : m_tests) {
+        TestResult r = t.fn();
+        if (!r.passed) allOk = false;
+        m_results.push_back(std::move(r));
+    }
+    return allOk;
+}
+
+bool AcceptanceTestRunner::runOne(int id) {
+    for (const auto& t : m_tests) {
+        if (t.id == id) {
+            TestResult r = t.fn();
+            bool ok = r.passed;
+            m_results.push_back(std::move(r));
+            return ok;
+        }
+    }
+    return false;
+}
+
+int AcceptanceTestRunner::passedCount() const {
+    int count = 0;
+    for (const auto& r : m_results) {
+        if (r.passed) ++count;
+    }
+    return count;
+}
+
+int AcceptanceTestRunner::failedCount() const {
+    int count = 0;
+    for (const auto& r : m_results) {
+        if (!r.passed) ++count;
+    }
+    return count;
+}
+
+} // namespace skyfire::tests
 
 // ========================================================================
 // CORE (1–21)
@@ -113,8 +164,10 @@ REGISTER_ACCEPTANCE_TEST(5, "TransformHistoryRing rewind within 1 tick") {
         ring.push(t, Vec3{(float)i, 0.f, 0.f});
         t += 1.f/60.f;
     }
+    // Last pushed sample was at i=9 with timestamp = t - 1/60s and x = 9.0.
+    // Rewinding 1 tick earlier (t - 2/60s) should return x = 8.0.
     Vec3 pos;
-    bool found = ring.sampleAt(t - 1.f/60.f, pos);
+    bool found = ring.sampleAt(t - 2.f/60.f, pos);
     bool pass = found && std::abs(pos.x - 8.f) < 0.01f;
     return {5, "TransformHistoryRing rewind", pass,
             pass ? "OK" : "Rewind failed"};
@@ -209,15 +262,10 @@ REGISTER_ACCEPTANCE_TEST(14, "Session packets without AES-GCM tag rejected") {
     PqcProvider pqc;
     std::vector<std::uint8_t> key(32, 0x01);
     std::vector<std::uint8_t> pt = {'h','e','l','l','o'};
-    std::vector<std::uint8_t> ct, nonce, tag;
-    pqc.aesGcmEncrypt(key, pt, {}, ct, nonce, tag);
-    // Remove tag
-    ct.resize(ct.size() - 16);
-    std::vector<std::uint8_t> bad = nonce;
-    bad.insert(bad.end(), ct.begin(), ct.end());
-    bad.insert(bad.end(), std::vector<std::uint8_t>(16, 0x00).begin(),
-               std::vector<std::uint8_t>(16, 0x00).end());
-    auto dec = pqc.aesGcmDecrypt(key, bad, nonce, tag, {});
+    auto blob = pqc.aesGcmEncrypt(key, pt, {});
+    // Strip the 16-byte GCM authentication tag
+    if (blob.size() >= 16) blob.resize(blob.size() - 16);
+    auto dec = pqc.aesGcmDecrypt(key, blob, {});
     bool pass = !dec.has_value();
     return {14, "AES-GCM tag required", pass, pass ? "OK" : "Decrypted without tag"};
 }

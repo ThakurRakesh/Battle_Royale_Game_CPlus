@@ -30,7 +30,15 @@ void AddressableLoader::loadManifest() {
         AssetEntry e;
         char addr[512] = {}, tierStr[32] = {}, path[512] = {};
         unsigned long long crc = 0;
+#if defined(_WIN32)
+        if (sscanf_s(line, "%511[^|]|%31[^|]|%511[^|]|%llu",
+                     addr, static_cast<unsigned>(sizeof(addr)),
+                     tierStr, static_cast<unsigned>(sizeof(tierStr)),
+                     path, static_cast<unsigned>(sizeof(path)),
+                     &crc) >= 3) {
+#else
         if (sscanf(line, "%511[^|]|%31[^|]|%511[^|]|%llu", addr, tierStr, path, &crc) >= 3) {
+#endif
             e.address = addr;
             e.path = path;
             e.crc64 = (std::uint64_t)crc;

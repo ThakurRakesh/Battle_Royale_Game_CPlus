@@ -1,5 +1,6 @@
 #include "LuckRoyaleScreen.h"
 #include <raylib.h>
+#include <cmath>
 #include <ctime>
 
 namespace skyfire::presentation {
@@ -64,7 +65,7 @@ void LuckRoyaleScreen::draw(int screenW, int screenH) {
 
     // Spin wheel placeholder
     int wheelR = 150;
-    DrawCircleLines(cx, cy, wheelR, Color{0x66, 0x66, 0x66, 0xFF});
+    DrawCircleLines(cx, cy, (float)wheelR, Color{0x66, 0x66, 0x66, 0xFF});
     for (int i = 0; i < 12; ++i) {
         float ang = (float)i * 3.14159f * 2.f / 12.f;
         int x1 = cx + (int)(std::cosf(ang) * (wheelR - 30));

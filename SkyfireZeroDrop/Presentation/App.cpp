@@ -5,6 +5,7 @@
 #include "Presentation/Lobby.h"
 #include "Presentation/LanNetworkBridge.h"
 #include <raylib.h>
+#include <algorithm>
 #include <cstdio>
 #include <cmath>
 
@@ -59,7 +60,7 @@ bool App::init() {
     m_targetFPS = 120.f;
 
     // Spawn local player + 49 bots (offline solo)
-    auto plan = SpawnUseCase::computeFillPlan(
+    auto plan = skyfire::application::SpawnUseCase::computeFillPlan(
         skyfire::domain::MatchMode::Solo, 1);
     for (std::uint32_t i = 0; i < plan.botCount; ++i) {
         skyfire::domain::Vec3 dropPos{
@@ -151,7 +152,7 @@ int App::run() {
         }
 
         // Debug overlay
-        DrawText(TextFormat("Scale: %.0f%%  FPS: %.0f  Tick: 60Hz fixed",
+        DrawText(TextFormat("Scale: %.0f%%  FPS: %d  Tick: 60Hz fixed",
                             m_renderScale * 100.f, GetFPS()),
                  10, 10, 16, DARKGRAY);
 
@@ -229,7 +230,7 @@ void App::handleLobbyRequests() {
 }
 
 void App::shutdown() {
-    m_lanBridge->stop();
+    if (m_lanBridge) m_lanBridge->stop();
     if (m_telemetry) m_telemetry->shutdown();
     if (IsWindowReady()) CloseWindow();
     m_running = false;

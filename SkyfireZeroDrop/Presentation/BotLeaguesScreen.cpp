@@ -10,7 +10,12 @@ BotLeaguesScreen::BotLeaguesScreen() {
     // Season end: next UTC midnight + 30 days
     auto now = std::chrono::system_clock::now();
     std::time_t t = std::chrono::system_clock::to_time_t(now);
-    std::tm tm = *std::gmtime(&t);
+    std::tm tm{};
+#if defined(_WIN32)
+    gmtime_s(&tm, &t);
+#else
+    gmtime_r(&t, &tm);
+#endif
     tm.tm_hour = 0; tm.tm_min = 0; tm.tm_sec = 0;
     tm.tm_mday += 30;
     // timegm is POSIX; on Windows use _mkgmtime

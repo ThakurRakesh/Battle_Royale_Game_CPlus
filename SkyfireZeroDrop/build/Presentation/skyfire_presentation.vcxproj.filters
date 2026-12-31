@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="18.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\App.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\Renderer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\Input.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\HUD.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\Lobby.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\LanNetworkBridge.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\LoadoutScreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\StoreScreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\LuckRoyaleScreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\AppearanceScreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\SettingsScreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\BotLeaguesScreen.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\FTUEManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\App.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\Renderer.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\Input.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\HUD.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\Lobby.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\LanNetworkBridge.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\LoadoutScreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\StoreScreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\LuckRoyaleScreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\AppearanceScreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\SettingsScreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\BotLeaguesScreen.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\FTUEManager.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="D:\Official\C++\Games\SkyfireZeroDrop\Presentation\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{E1C678F7-67F6-3157-8286-8C8C6F1EBBAA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{0506F40F-357D-3556-95BE-5C026DB58BC0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

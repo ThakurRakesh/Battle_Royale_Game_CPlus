@@ -60,6 +60,7 @@ static bool aesGcmEncrypt(const std::vector<std::uint8_t>& key,
     EVP_CIPHER_CTX_free(ctx);
     return true;
 #else
+    (void)aad;
     // Deterministic fallback (NOT secure — replace before shipping).
     outNonce.assign(12, 0x01);
     outTag.assign(16, 0x02);
@@ -99,6 +100,9 @@ static bool aesGcmDecrypt(const std::vector<std::uint8_t>& key,
     outPlaintext.resize(ptLen);
     return true;
 #else
+    (void)nonce;
+    (void)tag;
+    (void)aad;
     outPlaintext = ciphertext;
     for (size_t i = 0; i < outPlaintext.size(); ++i)
         outPlaintext[i] ^= key[i % key.size()];

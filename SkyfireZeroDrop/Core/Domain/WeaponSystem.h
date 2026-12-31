@@ -58,9 +58,9 @@ public:
     void Tick(float dt) override;
     void recordTransform(ActorId actorId, Vec3 pos, float timestamp) override;
     bool rewindTransform(ActorId actorId, float timestamp, Vec3& outPos) override;
+    const WeaponDef* defFor(WeaponClass k) const;
 
 private:
-    const WeaponDef* defFor(WeaponClass k) const;
     struct ActorWeapon {
         ActorId id = kInvalidActorId;
         bool active = false;

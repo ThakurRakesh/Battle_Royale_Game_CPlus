@@ -9,7 +9,7 @@ namespace skyfire::domain {
 namespace {
 // DDA raycast against a simple world: returns true if line from a to b is
 // unobstructed (terrain height sampled along the way).
-bool lineOfSight(const Vec3& a, const Vec3& b, const IWorld& world) {
+[[maybe_unused]] bool lineOfSight(const Vec3& a, const Vec3& b, const IWorld& world) {
     const int steps = 20;
     Vec3 dir = b - a;
     float len = dir.length();
@@ -34,7 +34,7 @@ float reactionTimeFor(BotDifficulty d) {
     return 0.350f;
 }
 
-float visionConeFor(BotDifficulty d) {
+[[maybe_unused]] float visionConeFor(BotDifficulty d) {
     switch (d) {
         case BotDifficulty::Easy:   return 60.f * kPi / 180.f;
         case BotDifficulty::Medium: return 90.f * kPi / 180.f;
@@ -43,7 +43,7 @@ float visionConeFor(BotDifficulty d) {
     return 60.f * kPi / 180.f;
 }
 
-float visionRangeFor(BotDifficulty d) {
+[[maybe_unused]] float visionRangeFor(BotDifficulty d) {
     switch (d) {
         case BotDifficulty::Easy:   return 60.f;
         case BotDifficulty::Medium: return 90.f;
@@ -93,6 +93,8 @@ std::string BotController::callsign() const { return m_callsign; }
 BotController::State BotController::updateFSM(float dt, ActorId selfId,
                                                const IWorld& world) {
     (void)dt;
+    (void)selfId;
+    (void)world;
     // Stubbed FSM: maintain current state, no heap allocation.
     // Full implementation: DDA vision scan for enemies, loot pathfinding,
     // storm rotation, vehicle enter/exit, revive, consumable, skill use.

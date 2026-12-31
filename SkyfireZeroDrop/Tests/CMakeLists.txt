@@ -1,7 +1,6 @@
 # Core unit tests: plain C++, compiles in console (no UnityEngine).
 add_executable(skyfire_tests
     test_core.cpp
-    test_alloc.cpp
 )
 
 target_include_directories(skyfire_tests PRIVATE
@@ -11,10 +10,28 @@ target_include_directories(skyfire_tests PRIVATE
 target_link_libraries(skyfire_tests PRIVATE skyfire_core)
 
 if(MSVC)
-    target_compile_options(skyfire_tests PRIVATE /W4 /O2 /std:c++20 /EHsc)
+    target_compile_options(skyfire_tests PRIVATE /W4 /std:c++20 /EHsc $<$<CONFIG:Release>:/O2>)
     target_link_options(skyfire_tests PRIVATE /SUBSYSTEM:CONSOLE)
 else()
-    target_compile_options(skyfire_tests PRIVATE -Wall -Wextra -O2 -std=c++20)
+    target_compile_options(skyfire_tests PRIVATE -Wall -Wextra -std=c++20 $<$<CONFIG:Release>:-O2>)
+endif()
+
+# Allocation / warmup test harness (separate executable because it defines main())
+add_executable(skyfire_alloc_tests
+    test_alloc.cpp
+)
+
+target_include_directories(skyfire_alloc_tests PRIVATE
+    ${PROJECT_SOURCE_DIR}/Core
+)
+
+target_link_libraries(skyfire_alloc_tests PRIVATE skyfire_core)
+
+if(MSVC)
+    target_compile_options(skyfire_alloc_tests PRIVATE /W4 /std:c++20 /EHsc $<$<CONFIG:Release>:/O2>)
+    target_link_options(skyfire_alloc_tests PRIVATE /SUBSYSTEM:CONSOLE)
+else()
+    target_compile_options(skyfire_alloc_tests PRIVATE -Wall -Wextra -std=c++20 $<$<CONFIG:Release>:-O2>)
 endif()
 
 add_custom_target(run_tests COMMAND skyfire_tests
@@ -29,6 +46,7 @@ add_executable(skyfire_acceptance
 )
 
 target_include_directories(skyfire_acceptance PRIVATE
+    ${PROJECT_SOURCE_DIR}
     ${PROJECT_SOURCE_DIR}/Core
     ${PROJECT_SOURCE_DIR}/Presentation
 )
@@ -36,10 +54,10 @@ target_include_directories(skyfire_acceptance PRIVATE
 target_link_libraries(skyfire_acceptance PRIVATE skyfire_core skyfire_presentation)
 
 if(MSVC)
-    target_compile_options(skyfire_acceptance PRIVATE /W4 /O2 /std:c++20 /EHsc)
+    target_compile_options(skyfire_acceptance PRIVATE /W4 /std:c++20 /EHsc $<$<CONFIG:Release>:/O2>)
     target_link_options(skyfire_acceptance PRIVATE /SUBSYSTEM:CONSOLE)
 else()
-    target_compile_options(skyfire_acceptance PRIVATE -Wall -Wextra -O2 -std=c++20)
+    target_compile_options(skyfire_acceptance PRIVATE -Wall -Wextra -std=c++20 $<$<CONFIG:Release>:-O2>)
 endif()
 
 add_custom_target(run_acceptance COMMAND skyfire_acceptance

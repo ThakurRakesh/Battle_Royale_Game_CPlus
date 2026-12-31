@@ -17,7 +17,7 @@ void StoreScreen::update(float dt) {
     if (IsKeyPressed(KEY_SIX)) m_tab = Tab::DailyDeals;
 }
 
-void StoreScreen::drawTabBar(int screenW, int screenH) {
+void StoreScreen::drawTabBar(int /*screenW*/, int /*screenH*/) {
     int pad = 40;
     int y = pad + 50;
     int tabW = 140, tabH = 36;
@@ -35,11 +35,10 @@ void StoreScreen::drawTabBar(int screenW, int screenH) {
     }
 }
 
-void StoreScreen::drawTabContent(int screenW, int screenH) {
+void StoreScreen::drawTabContent(int /*screenW*/, int /*screenH*/) {
     int pad = 40;
     int y = pad + 100;
     int x = pad;
-    int sw = screenW - pad * 2;
 
     DrawText("Store unavailable — check connection.", x, y, 20, Color{0xFF, 0x88, 0x88, 0xFF});
     y += 30;
@@ -50,7 +49,6 @@ void StoreScreen::draw(int screenW, int screenH) {
     ClearBackground(Color{0x1a, 0x1a, 0x1a, 0xFF});
     int pad = 40;
     int sx = pad, sy = pad;
-    int sw = screenW - pad * 2;
     int sh = screenH - pad * 2;
 
     // Currency display

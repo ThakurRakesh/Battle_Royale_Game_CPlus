@@ -1,5 +1,7 @@
 #include "Telemetry.h"
+#include <algorithm>
 #include <cstdio>
+#include <cstring>
 #include <ctime>
 #include <filesystem>
 #include <sstream>
@@ -8,6 +10,18 @@
 namespace fs = std::filesystem;
 
 namespace skyfire::infrastructure {
+
+namespace {
+std::tm localTimeSafe(std::time_t t) {
+    std::tm out{};
+#if defined(_WIN32)
+    localtime_s(&out, &t);
+#else
+    localtime_r(&t, &out);
+#endif
+    return out;
+}
+} // namespace
 
 Telemetry::Telemetry() = default;
 Telemetry::~Telemetry() { shutdown(); }
@@ -18,9 +32,9 @@ void Telemetry::init(const std::string& logDir) {
 
     // Create new file with timestamp
     std::time_t now = std::time(nullptr);
-    std::tm* tm = std::localtime(&now);
+    std::tm tm = localTimeSafe(now);
     char fname[256];
-    std::strftime(fname, sizeof(fname), "telemetry_%Y%m%d_%H%M%S.csv", tm);
+    std::strftime(fname, sizeof(fname), "telemetry_%Y%m%d_%H%M%S.csv", &tm);
     m_currentFile = (fs::path(logDir) / fname).string();
 
     // Write header
@@ -47,9 +61,9 @@ void Telemetry::logEvent(const std::string& eventType,
     if (!m_initialized) return;
 
     std::time_t now = std::time(nullptr);
-    std::tm* tm = std::localtime(&now);
+    std::tm tm = localTimeSafe(now);
     char ts[64];
-    std::strftime(ts, sizeof(ts), "%Y-%m-%dT%H:%M:%S", tm);
+    std::strftime(ts, sizeof(ts), "%Y-%m-%dT%H:%M:%S", &tm);
 
     std::stringstream ss;
     ss << ts << ',' << eventType << ',';
@@ -91,9 +105,9 @@ void Telemetry::rotateIfNeeded() {
 
     // Rotate: rename current to .old, create new
     std::time_t now = std::time(nullptr);
-    std::tm* tm = std::localtime(&now);
+    std::tm tm = localTimeSafe(now);
     char fname[256];
-    std::strftime(fname, sizeof(fname), "telemetry_%Y%m%d_%H%M%S.csv", tm);
+    std::strftime(fname, sizeof(fname), "telemetry_%Y%m%d_%H%M%S.csv", &tm);
     m_currentFile = (fs::path(m_logDir) / fname).string();
 
     FILE* f = nullptr;

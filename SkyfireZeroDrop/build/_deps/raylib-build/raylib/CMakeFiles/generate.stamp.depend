@@ -1,0 +1,19 @@
+# CMake generation dependency list for this directory.
+C:/Program Files/CMake/share/cmake-4.5/Modules/CPack.cmake
+C:/Program Files/CMake/share/cmake-4.5/Modules/CPackComponent.cmake
+C:/Program Files/CMake/share/cmake-4.5/Modules/FindOpenGL.cmake
+C:/Program Files/CMake/share/cmake-4.5/Modules/FindPackageHandleStandardArgs.cmake
+C:/Program Files/CMake/share/cmake-4.5/Modules/FindPackageMessage.cmake
+C:/Program Files/CMake/share/cmake-4.5/Modules/GNUInstallDirs.cmake
+C:/Program Files/CMake/share/cmake-4.5/Templates/CPackConfig.cmake.in
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/CompileDefinitions.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/GlfwImport.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/InstallConfigurations.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/JoinPaths.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/LibraryConfigurations.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/LibraryPathToLinkerFlags.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/PackConfigurations.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/PopulateConfigVariablesLocally.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/cmake/raylib-config-version.cmake
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/raylib.pc.in
+D:/Official/C++/Games/SkyfireZeroDrop/build/_deps/raylib-src/src/CMakeLists.txt
