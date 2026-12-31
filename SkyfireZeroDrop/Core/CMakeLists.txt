@@ -15,6 +15,7 @@ add_library(skyfire_core STATIC
     Domain/WeaponSystem.h
     Domain/BotController.h
     Domain/AudioMixerCore.h
+    Domain/DDARaycast.h
 
     Application/SpawnUseCase.h
     Application/SkillUseCase.h
@@ -32,6 +33,10 @@ add_library(skyfire_core STATIC
     Infrastructure/Save/SaveSystem.cpp
     Infrastructure/Loader/AddressableLoader.h
     Infrastructure/Loader/AddressableLoader.cpp
+    Infrastructure/Telemetry/Telemetry.h
+    Infrastructure/Telemetry/Telemetry.cpp
+    Infrastructure/Android/AndroidPlatform.h
+    Infrastructure/Android/AndroidPlatform.cpp
 )
 
 target_include_directories(skyfire_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})

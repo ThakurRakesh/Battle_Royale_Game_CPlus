@@ -11,9 +11,11 @@
 #include "Domain/IAudioMixerCore.h"
 #include "Infrastructure/Crypto/PqcProvider.h"
 #include "Infrastructure/Network/LanUdpTransport.h"
+#include "Infrastructure/Telemetry/Telemetry.h"
 #include "Presentation/Lobby.h"
 #include "Presentation/HUD.h"
 #include "Presentation/LanNetworkBridge.h"
+#include "Presentation/FTUEManager.h"
 
 namespace skyfire::presentation {
 
@@ -66,6 +68,13 @@ private:
     // Adaptive render scale (§2.8)
     float m_renderScale = 1.0f;
     float m_targetFPS = 120.f;
+
+    // FTUE
+    std::unique_ptr<FTUEManager> m_ftue;
+    bool m_ftueComplete = false;
+
+    // Telemetry
+    std::unique_ptr<skyfire::infrastructure::Telemetry> m_telemetry;
 };
 
 } // namespace skyfire::presentation

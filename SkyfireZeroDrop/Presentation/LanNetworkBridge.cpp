@@ -26,6 +26,9 @@ bool LanNetworkBridge::startClient(std::uint16_t udpPort) {
     m_isHost = false;
     if (!m_udp->bind(m_udpPort)) return false;
     m_running = true;
+
+    // Android: acquire multicast lock for beacon reception
+    skyfire::infrastructure::AndroidPlatform::acquireMulticastLock();
     return true;
 }
 
@@ -128,6 +131,9 @@ void LanNetworkBridge::stop() {
     m_running = false;
     m_isHost = false;
     m_discovered.clear();
+
+    // Android: release multicast lock
+    skyfire::infrastructure::AndroidPlatform::releaseMulticastLock();
 }
 
 } // namespace skyfire::presentation

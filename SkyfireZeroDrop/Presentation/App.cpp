@@ -42,6 +42,13 @@ bool App::init() {
     m_lobby = std::make_unique<Lobby>(m_lanBridge);
     m_hud = std::make_unique<HUD>();
 
+    // FTUE
+    m_ftue = std::make_unique<FTUEManager>();
+
+    // Telemetry
+    m_telemetry = std::make_unique<skyfire::infrastructure::Telemetry>();
+    m_telemetry->init("logs/telemetry");
+
     // Window
     SetConfigFlags(FLAG_WINDOW_RESIZABLE | FLAG_VSYNC_HINT);
     InitWindow(m_winWidth, m_winHeight, "Skyfire: Zerodrop (C++ Desktop)");
@@ -63,6 +70,10 @@ bool App::init() {
     m_world->spawnBot(skyfire::domain::BotDifficulty::Easy,
                       skyfire::domain::Vec3{0.f, 400.f, 0.f});
 
+    // Load FTUE state from save (placeholder - real impl loads from SaveSystem)
+    std::vector<std::uint8_t> emptySave;
+    m_ftue->load(emptySave);
+
     m_state = State::Home;
     m_running = true;
     return true;
@@ -74,19 +85,13 @@ int App::run() {
         if (frameTime > 0.25f) frameTime = 0.25f;
 
         // ---- Adaptive render scale (§2.8, §10.2) ----
-        // Target: frame time <= 1000/targetFPS ms. If > 18ms, reduce scale.
         float frameMs = frameTime * 1000.f;
         if (frameMs > 18.f && m_renderScale > 0.5f)
             m_renderScale = std::max(0.5f, m_renderScale - 0.05f);
         else if (frameMs < 1000.f / m_targetFPS && m_renderScale < 1.0f)
             m_renderScale = std::min(1.0f, m_renderScale + 0.02f);
 
-        // ---- Begin scaled frame (render to offscreen if scale < 1) ----
-        int renderW = (int)(m_winWidth * m_renderScale);
-        int renderH = (int)(m_winHeight * m_renderScale);
-        if (renderW < 1) renderW = 1;
-        if (renderH < 1) renderH = 1;
-
+        // ---- Begin scaled frame ----
         static RenderTexture2D target = {0};
         if (target.id == 0) target = LoadRenderTexture(m_winWidth, m_winHeight);
 
@@ -98,32 +103,46 @@ int App::run() {
             ClearBackground(RAYWHITE);
         }
 
-        // ---- Fixed-tick simulation (match state only) ----
-        if (m_state == State::Match) {
-            m_accumulator += frameTime;
-            int ticks = 0;
-            while (m_accumulator >= kFixedDt && ticks < 5) {
-                processInput(kFixedDt);
-                m_world->Tick(kFixedDt);
-                m_accumulator -= kFixedDt;
-                ++ticks;
-            }
-            updateHud();
-        }
+        // ---- FTUE handling ----
+        if (!m_ftueComplete) {
+            m_ftue->update(frameTime);
+            m_ftue->draw(m_winWidth, m_winHeight);
 
-        // ---- Render ----
-        if (m_state == State::Home) {
-            m_lobby->update(frameTime);
-            m_lobby->draw(m_winWidth, m_winHeight);
-            handleLobbyRequests();
-        } else if (m_state == State::Match) {
-            DrawGrid(40, 10.f);
-            m_hud->draw(kFixedDt, m_winWidth, m_winHeight);
+            // Check if FTUE completed
+            if (m_ftue->isComplete()) {
+                m_ftueComplete = true;
+                m_state = State::Home;
+                // Save FTUE completion
+                auto ftueSave = m_ftue->save();
+                // Would persist via SaveSystem in real impl
+            }
+        } else {
+            // ---- Fixed-tick simulation (match state only) ----
+            if (m_state == State::Match) {
+                m_accumulator += frameTime;
+                int ticks = 0;
+                while (m_accumulator >= kFixedDt && ticks < 5) {
+                    processInput(kFixedDt);
+                    m_world->Tick(kFixedDt);
+                    m_accumulator -= kFixedDt;
+                    ++ticks;
+                }
+                updateHud();
+            }
+
+            // ---- Render ----
+            if (m_state == State::Home) {
+                m_lobby->update(frameTime);
+                m_lobby->draw(m_winWidth, m_winHeight);
+                handleLobbyRequests();
+            } else if (m_state == State::Match) {
+                DrawGrid(40, 10.f);
+                m_hud->draw(kFixedDt, m_winWidth, m_winHeight);
+            }
         }
 
         if (m_renderScale < 0.999f) {
             EndTextureMode();
-            // Draw stretched to screen (presentation only).
             DrawTexturePro(target.texture,
                            {0, 0, (float)target.texture.width,
                             (float)-target.texture.height},
@@ -131,14 +150,14 @@ int App::run() {
                            {0, 0}, 0.f, WHITE);
         }
 
-        // Debug overlay: render scale + FPS
+        // Debug overlay
         DrawText(TextFormat("Scale: %.0f%%  FPS: %.0f  Tick: 60Hz fixed",
                             m_renderScale * 100.f, GetFPS()),
                  10, 10, 16, DARKGRAY);
 
         EndDrawing();
 
-        // LAN pump (non-blocking) each frame
+        // LAN pump + Telemetry flush
         m_lanBridge->update(frameTime);
     }
     return 0;
@@ -211,6 +230,7 @@ void App::handleLobbyRequests() {
 
 void App::shutdown() {
     m_lanBridge->stop();
+    if (m_telemetry) m_telemetry->shutdown();
     if (IsWindowReady()) CloseWindow();
     m_running = false;
 }

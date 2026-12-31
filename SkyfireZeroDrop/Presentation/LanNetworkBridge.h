@@ -11,6 +11,7 @@
 #include "Infrastructure/Network/LanUdpTransport.h"
 #include "Infrastructure/Network/LanTcpHandshake.h"
 #include "Infrastructure/Crypto/PqcProvider.h"
+#include "Infrastructure/Android/AndroidPlatform.h"
 
 namespace skyfire::presentation {
 

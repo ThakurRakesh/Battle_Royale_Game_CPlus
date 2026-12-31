@@ -20,3 +20,28 @@ endif()
 add_custom_target(run_tests COMMAND skyfire_tests
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
     DEPENDS skyfire_tests)
+
+# Acceptance test harness (all 106 §15 items)
+add_executable(skyfire_acceptance
+    AcceptanceTests.h
+    AcceptanceTests.cpp
+    AcceptanceRunner.cpp
+)
+
+target_include_directories(skyfire_acceptance PRIVATE
+    ${PROJECT_SOURCE_DIR}/Core
+    ${PROJECT_SOURCE_DIR}/Presentation
+)
+
+target_link_libraries(skyfire_acceptance PRIVATE skyfire_core skyfire_presentation)
+
+if(MSVC)
+    target_compile_options(skyfire_acceptance PRIVATE /W4 /O2 /std:c++20 /EHsc)
+    target_link_options(skyfire_acceptance PRIVATE /SUBSYSTEM:CONSOLE)
+else()
+    target_compile_options(skyfire_acceptance PRIVATE -Wall -Wextra -O2 -std=c++20)
+endif()
+
+add_custom_target(run_acceptance COMMAND skyfire_acceptance
+    WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
+    DEPENDS skyfire_acceptance)

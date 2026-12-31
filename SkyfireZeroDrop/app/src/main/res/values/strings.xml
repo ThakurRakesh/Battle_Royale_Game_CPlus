@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Skyfire: Zerodrop</string>
+    <string name="gvr_mode_enabled">false</string>
+
+    <!-- Permissions -->
+    <string name="permission_rationale_wifi">Skyfire: Zerodrop needs Wi-Fi permissions for LAN multiplayer discovery and gameplay.</string>
+    <string name="permission_rationale_nearby_wifi">Android 13+ requires NEARBY_WIFI_DEVICES permission for LAN beacon scanning.</string>
+
+    <!-- Store -->
+    <string name="store_unavailable">Store unavailable. Check connection.</string>
+    <string name="retry">Retry</string>
+
+    <!-- FTUE -->
+    <string name="privacy_consent">Skyfire: Zerodrop is an offline-first game. No personal data leaves your device.</string>
+    <string name="age_gate">This game contains realistic combat violence. ESRB M (17+) / PEGI 18.</string>
+</resources>
