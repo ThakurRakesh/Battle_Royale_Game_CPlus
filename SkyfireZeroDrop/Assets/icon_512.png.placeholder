@@ -1,0 +1,27 @@
+PLACEHOLDER: Replace this file with actual 512x512 PNG app icon.
+
+Requirements:
+- 512x512 pixels, PNG format
+- No transparency in corners (Google Play requires full square)
+- Skyfire: Zerodrop branding visible
+- Works as adaptive icon foreground
+- Color profile: sRGB
+
+Adaptive icon layers (also needed):
+- app/src/main/res/mipmap-xxxhdpi/ic_launcher.png (192x192)
+- app/src/main/res/mipmap-xxhdpi/ic_launcher.png (144x144)
+- app/src/main/res/mipmap-xhdpi/ic_launcher.png (96x96)
+- app/src/main/res/mipmap-hdpi/ic_launcher.png (72x72)
+- app/src/main/res/mipmap-mdpi/ic_launcher.png (48x48)
+- app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png (192x192, with safe zone)
+- app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.xml (layer-list with brand color)
+
+Design brief:
+- Primary: Deep space navy (#0A0E1A) background
+- Accent: Electric cyan (#00FFD8) for "Zerodrop" text
+- Secondary: Amber (#FFB800) for "Skyfire" text
+- Icon: Stylized drop shape with circuitry pattern
+- Must be legible at 48x48
+
+Tools: Figma, Photoshop, or Aseprite
+Export: PNG-24, no interlacing

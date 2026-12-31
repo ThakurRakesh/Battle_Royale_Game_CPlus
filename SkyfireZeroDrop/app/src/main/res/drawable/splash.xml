@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background color matching game theme -->
+    <item android:drawable="@android:color/black"/>
+
+    <!-- Centered logo -->
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/splash_logo"/>
+    </item>
+
+    <!-- Optional: loading indicator at bottom -->
+    <item android:gravity="bottom|center_horizontal" android:bottom="48dp">
+        <rotate
+            android:fromDegrees="0"
+            android:toDegrees="360"
+            android:pivotX="50%"
+            android:pivotY="50%"
+            android:drawable="@drawable/loading_spinner"/>
+    </item>
+</layer-list>

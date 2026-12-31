@@ -1,0 +1,262 @@
+# Skyfire: Zerodrop — CI/CD Pipeline
+# GitHub Actions workflow for Windows + Android builds
+
+name: Build & Test
+
+on:
+  push:
+    branches: [main, release/*]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      build_android:
+        description: 'Also build Android ARM64'
+        required: false
+        default: 'false'
+        type: boolean
+
+env:
+  # CMake preset for Windows
+  CMAKE_PRESET: vs-x64-release
+  # Android NDK version (install via nttld/setup-ndk)
+  ANDROID_NDK_VERSION: r26c
+
+jobs:
+  # ------------------------------------------------------------
+  # Windows x64 Build & Test
+  # ------------------------------------------------------------
+  windows:
+    name: Windows x64
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Setup MSVC Developer Command Prompt
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+          sdk: latest
+
+      - name: Configure CMake (Windows)
+        run: cmake --preset ${{ env.CMAKE_PRESET }}
+
+      - name: Build (Windows)
+        run: cmake --build --preset build-release --parallel
+
+      - name: Run Core Unit Tests
+        run: |
+          $env:CTEST_OUTPUT_ON_FAILURE = 1
+          ctest --output-on-failure -C Release -j 4
+
+      - name: Run Acceptance Tests (106 items)
+        run: |
+          $env:CTEST_OUTPUT_ON_FAILURE = 1
+          ./build/x64-Release/skyfire_acceptance.exe
+
+      - name: Run Pre-launch Check (M5 Gate)
+        run: |
+          ./build/x64-Release/skyfire_prelaunch_check.exe
+
+      - name: Upload Windows Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: skyfire-windows-${{ github.sha }}
+          path: |
+            build/x64-Release/skyfire.exe
+            build/x64-Release/*.dll
+            build/x64-Release/skyfire_acceptance.exe
+            build/x64-Release/skyfire_prelaunch_check.exe
+          retention-days: 30
+
+      - name: Verify Structure
+        run: python verify_structure.py
+
+  # ------------------------------------------------------------
+  # Android ARM64 Build (optional, triggered manually or on tags)
+  # ------------------------------------------------------------
+  android:
+    name: Android ARM64
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'gradle'
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: ${{ env.ANDROID_NDK_VERSION }}
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          api-level: 34
+          ndk-version: ${{ env.ANDROID_NDK_VERSION }}
+          cmdline-tools-version: latest
+
+      - name: Configure CMake (Android ARM64)
+        run: |
+          mkdir -p build_android
+          cd build_android
+          cmake \
+            -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK/build/cmake/android.toolchain.cmake \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-33 \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DSKYFIRE_BUILD_PRESENTATION=OFF \
+            -DSKYFIRE_BUILD_TESTS=OFF \
+            ..
+
+      - name: Build Core (Android)
+        run: |
+          cd build_android
+          cmake --build . --config Release --parallel $(nproc)
+
+      - name: Gradle Assemble Release (AAB)
+        run: |
+          cd app
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon
+
+      - name: Verify AAB
+        run: |
+          ls -la app/build/outputs/bundle/release/
+
+      - name: Upload Android Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: skyfire-android-${{ github.sha }}
+          path: |
+            app/build/outputs/bundle/release/app-release.aab
+            build_android/libskyfire_core.a
+          retention-days: 30
+
+  # ------------------------------------------------------------
+  # Security Scan (runs on all builds)
+  # ------------------------------------------------------------
+  security:
+    name: Security Scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@master
+        with:
+          scan-type: 'fs'
+          scan-ref: '.'
+          format: 'sarif'
+          output: 'trivy-results.sarif'
+          severity: 'HIGH,CRITICAL'
+          ignore-unfixed: true
+
+      - name: Upload Trivy results to GitHub Security
+        uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: 'trivy-results.sarif'
+
+      - name: Check for secrets (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        with:
+          config: .gitleaks.toml
+
+  # ------------------------------------------------------------
+  # Release (on version tags)
+  # ------------------------------------------------------------
+  release:
+    name: Create Release
+    runs-on: ubuntu-latest
+    needs: [windows, android]
+    if: startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download Windows artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: skyfire-windows-${{ github.sha }}
+          path: release/windows
+
+      - name: Download Android artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: skyfire-android-${{ github.sha }}
+          path: release/android
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: Skyfire: Zerodrop ${{ github.ref_name }}
+          body_path: RELEASE_NOTES.md
+          draft: false
+          prerelease: false
+          files: |
+            release/windows/skyfire.exe
+            release/windows/*.dll
+            release/android/app-release.aab
+          generate_release_notes: true
+
+      - name: Notify Discord (optional)
+        if: env.DISCORD_WEBHOOK != ''
+        run: |
+          curl -X POST -H "Content-Type: application/json" \
+            -d "{\"content\":\"🚀 Skyfire: Zerodrop ${{ github.ref_name }} released!\"}" \
+            ${{ secrets.DISCORD_WEBHOOK }}
+
+  # ------------------------------------------------------------
+  # Documentation (runs on main branch)
+  # ------------------------------------------------------------
+  docs:
+    name: Documentation Check
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check doc files exist
+        run: |
+          for f in doc/architecture.md doc/assumptions.md doc/repo-audit.md doc/security.md doc/art-pipeline.md doc/balance.md; do
+            if [[ ! -f "$f" ]]; then echo "Missing: $f"; exit 1; fi
+          done
+          echo "All 6 doc files present."
+      - name: Check README
+        run: test -f README.md && echo "README.md present."
+      - name: Check packaging guide
+        run: test -f packaging/README.md && echo "Packaging guide present."
+
+# ------------------------------------------------------------
+# Concurrency: cancel previous runs on same branch
+# ------------------------------------------------------------
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true

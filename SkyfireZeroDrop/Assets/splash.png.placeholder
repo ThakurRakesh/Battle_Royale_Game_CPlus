@@ -1,0 +1,20 @@
+PLACEHOLDER: Replace this file with actual splash screen image.
+
+Requirements:
+- 2048x2048 pixels (square, works for all orientations)
+- PNG format, sRGB color profile
+- Used for both Windows and Android splash screens
+
+Design:
+- Full-screen background: Deep space gradient (navy #0A0E1A → near-black #050505)
+- Centered logo: "Skyfire: Zerodrop" in custom typeface
+- "Skyfire" in Amber (#FFB800), "Zerodrop" in Electric Cyan (#00FFD8)
+- Subtitle: "BATTLE ROYALE REIMAGINED" in muted gray (#888888)
+- Version tag bottom-right: "v1.0.0" in dim text
+- Subtle particle/circuitry animation hints (static image only)
+- No loading spinner (handled by splash.xml layer-list)
+
+Android: Referenced by app/src/main/res/drawable/splash.xml
+Windows: Used by custom splash screen library or first-frame render
+
+Export: PNG-24, no transparency needed (full bleed)
