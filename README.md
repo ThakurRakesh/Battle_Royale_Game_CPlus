@@ -1,5 +1,26 @@
 # Skyfire: Zerodrop — C++ Desktop (Clean Architecture)
 
+<!-- repo-overview:start -->
+## Overview
+
+![Skyfire: Zerodrop (C++ Desktop) overview](docs/images/overview.svg)
+
+| | |
+|---|---|
+| **Repository** | [Battle_Royale_Game_CPlus](https://github.com/ThakurRakesh/Battle_Royale_Game_CPlus) |
+| **What it does** | Original battle royale engine for desktop in C++20 with Clean Architecture. |
+| **Purpose** | Explore a native, offline-first version of the Skyfire battle royale. |
+| **Stack** | C++20, CMake, raylib 5.5, OpenSSL, Winsock |
+
+**Highlights**
+
+- Fixed 60 Hz simulation tick
+- Host-authoritative LAN play
+- Hybrid ML-KEM and X25519 key exchange
+- Core has no platform or UI dependencies
+<!-- repo-overview:end -->
+
+
 Original Battle Royale engine in **C++20**, desktop-first, adapted from the
 SKYFIRE: ZERODROP master engineering prompt (v7.7). Clean Architecture
 (Domain / Application / Infrastructure / Presentation), fixed 60 Hz tick,
